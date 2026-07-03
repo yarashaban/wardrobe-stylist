@@ -1,0 +1,93 @@
+/* The studio's design system: Tailwind v4 + editorial theme tokens. */
+@import 'tailwindcss';
+
+/* Map shadcn/ui's semantic color names onto our palette variables. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: 'Jost Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Playfair Display Variable', Georgia, 'Times New Roman', serif;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+}
+
+/* The studio palette: linen, ivory, charcoal ink, camel. */
+:root {
+  --background: #f6f1e9;            /* linen */
+  --foreground: #262320;            /* charcoal ink */
+  --card: #fcfaf6;                  /* ivory */
+  --card-foreground: #262320;
+  --popover: #fcfaf6;
+  --popover-foreground: #262320;
+  --primary: #262320;               /* ink buttons, like print */
+  --primary-foreground: #f6f1e9;
+  --secondary: #ebe3d4;
+  --secondary-foreground: #262320;
+  --muted: #efe9dd;
+  --muted-foreground: #8b8275;
+  --accent: #a57f4b;                /* camel */
+  --accent-foreground: #fcfaf6;
+  --destructive: #9c3b2e;
+  --destructive-foreground: #fcfaf6;
+  --border: #e2d9c8;
+  --input: #d2c7b2;
+  --ring: #a57f4b;
+  --radius: 0.25rem;                /* crisp corners, editorial not bubbly */
+}
+
+body {
+  @apply bg-background text-foreground font-sans antialiased;
+  /* faint paper-grain atmosphere */
+  background-image: radial-gradient(#26232008 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Serif headlines everywhere by default */
+h1, h2, h3 {
+  font-family: var(--font-display);
+}
+
+/* ---- Editorial helpers ---- */
+
+/* Letterspaced small-caps label, like a magazine section header */
+.kicker {
+  @apply text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground;
+}
+
+/* Thin print rule */
+.hairline {
+  @apply border-t border-border;
+}
+
+/* Staggered entrance for content */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+.fade-up { animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.fade-up-1 { animation-delay: 0.05s; }
+.fade-up-2 { animation-delay: 0.14s; }
+.fade-up-3 { animation-delay: 0.23s; }
+.fade-up-4 { animation-delay: 0.32s; }
+
+/* Native range + select inputs, tuned to the palette */
+input[type='range'] { accent-color: var(--accent); }

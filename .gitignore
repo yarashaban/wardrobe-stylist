@@ -1,0 +1,12 @@
+# Dependencies — reinstallable with `npm install`, never committed
+node_modules/
+
+# Build outputs — regenerated with `npm run build` / `npm run dist`
+dist/
+release/
+
+# macOS noise
+.DS_Store
+
+# Local editor/tool state
+*.log

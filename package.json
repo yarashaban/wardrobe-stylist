@@ -1,0 +1,53 @@
+{
+  "name": "wardrobe-stylist",
+  "version": "1.0.0",
+  "description": "A desktop wardrobe stylist app",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && electron .\"",
+    "build": "vite build",
+    "rebuild": "electron-rebuild -f -w better-sqlite3",
+    "dist": "vite build && electron-builder --mac dmg"
+  },
+  "license": "MIT",
+  "author": "Yara Shaban",
+  "build": {
+    "appId": "com.yarashaban.wardrobe-stylist",
+    "productName": "Wardrobe Stylist",
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "npmRebuild": false,
+    "mac": {
+      "category": "public.app-category.lifestyle",
+      "icon": "build/icon.icns"
+    }
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.104.1",
+    "@fontsource-variable/jost": "^5.2.8",
+    "@fontsource-variable/playfair-display": "^5.2.8",
+    "better-sqlite3": "^12.10.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "radix-ui": "^1.5.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.0.4",
+    "@tailwindcss/vite": "^4.3.0",
+    "@vitejs/plugin-react": "^6.0.2",
+    "concurrently": "^10.0.3",
+    "electron": "^41.7.2",
+    "electron-builder": "^26.15.2",
+    "tailwindcss": "^4.3.0",
+    "vite": "^8.0.16",
+    "wait-on": "^9.0.10"
+  }
+}
